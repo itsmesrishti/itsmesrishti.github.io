@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srishti Chaudhary — Product Designer</title>
+<meta name="claude:search" content="A dark portfolio homepage for a product designer. It opens with a greeting and photo, then shows a featured case study card, an about section with work experience, a FAQ accordion and a contact section. An anime-style illustration of blue sky, white clouds and green hills, behind frosted glass cards, dark ink text, yellow highlights and large grotesque headings, like a personal designer portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Funnel+Display:wght@400;500;700&family=IBM+Plex+Serif:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+/* Light version: anime-style clouds-and-hills illustration fixed behind the page; it pans slowly from sky
+   (top of page) to hills (end of page) as you scroll. Dark ink text, frosted glass surfaces, yellow highlights.
+   Funnel Display headings, Host Grotesk body, IBM Plex Serif italic accents. */
+:root{
+  color-scheme:light;
+  --bg:#94c2e5; --surface:rgba(255,255,255,.52); --surface-2:rgba(255,255,255,.6); --line:rgba(13,27,42,.14);
+  --text:#0d1b2a; --muted:#1b2e40; --glass:blur(14px) saturate(1.2); --coral:#ff7a5c; --accent:#ffd447; --on-accent:#1a1500; --pink:#e8509b; --blue:#7a8cff;
+  --head:"Funnel Display","Helvetica Neue",Arial,sans-serif;
+  --body:"Host Grotesk","Helvetica Neue",Arial,sans-serif;
+  --serif:"IBM Plex Serif",Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color:var(--text);font:400 18px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip;
+  background:var(--bg);position:relative}
+.bgart{position:fixed;inset:0;z-index:-2;pointer-events:none;background:url(assets/clouds-2400.webp) center 0%/cover no-repeat;will-change:background-position}
+.bgart::after{content:"";position:absolute;inset:0;background:rgba(245,248,252,.42)}
+/* phones: the full-size image keeps its real size (3584 x 5376, centred, sides cropped) and scrolls
+   with the page; if the page is ever longer than 5376px it continues in the grass colour */
+@media (max-width:720px){
+  body{position:relative}
+  .bgart{position:absolute;inset:0;will-change:auto;background:linear-gradient(rgba(27,58,40,0) 5176px,#1b3a28 5376px) center top/100% 100% no-repeat,url(assets/clouds-full.webp) center top/3584px 5376px no-repeat,#1b3a28}
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 48px}
+h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:72px;line-height:1.06}
+h3{font-size:42px;line-height:1.12}
+p{margin:0 0 16px;max-width:620px}
+a{color:inherit}
+.muted{color:var(--muted)}
+.serif{font:italic 600 .96em/1 var(--serif);letter-spacing:-.02em}
+section{padding:120px 0;border-top:1px solid var(--line)}
+.rails{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.rails::before,.rails::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(13,27,42,.12)}
+.rails::before{left:calc(50% - 560px)}.rails::after{left:calc(50% + 559px)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:15px;color:var(--muted);background:var(--surface)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:14px;background:var(--accent);color:var(--on-accent);font:700 17px var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.feat,.badge,.next,.mail,.chip,.socials a,.btn.ghost,.dock{-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass)}
+.hero h1 .serif,.about .big .serif,.faq h2 .serif,.connect h2 .serif{color:var(--text);background:linear-gradient(transparent 64%,var(--accent) 64%,var(--accent) 90%,transparent 90%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bgart" aria-hidden="true"></div>
+<div class="rails" aria-hidden="true"></div>
+
+<style>
+.dock{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,0);display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.75);box-shadow:0 18px 40px -16px rgba(13,27,42,.45);transition:transform .5s cubic-bezier(.2,.7,.1,1),opacity .4s}
+.dock.away{transform:translate(-50%,140%);opacity:0}
+.dock a{padding:10px 16px;border-radius:99px;text-decoration:none;color:var(--muted);font:500 15px var(--body);white-space:nowrap;transition:color .2s,background .2s}
+.dock a:hover{color:var(--text)}
+.dock a.on{color:var(--text);background:rgba(13,27,42,.08)}
+.dock .res{margin-left:4px;background:var(--accent);color:var(--on-accent);font-weight:700}
+.dock .res:hover{color:var(--on-accent)}
+body{padding-bottom:40px}
+</style>
+<nav class="dock" id="dock" aria-label="Main">
+  <a href="#work">Work</a><a href="#about">About</a><a href="#connect">Connect</a>
+  <a class="res" href="assets/Srishti-Chaudhary-Resume.pdf" target="_blank" rel="noopener" data-resume>Resume ↓</a>
+</nav>
+
+<style>
+.hero{border-top:0;padding:0 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;min-height:92vh}
+.hero h1{font-size:132px;line-height:.98;letter-spacing:-.045em;margin:0}
+.roles{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity .7s .55s,transform .7s .55s}
+.roles .role{position:absolute;pointer-events:auto}
+.hero.go .roles{opacity:1;transform:none}
+.role{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font:600 13px/1.3 var(--body);color:#1a1500;box-shadow:0 8px 20px -12px rgba(13,27,42,.5);transition:transform .3s cubic-bezier(.3,1.6,.4,1)}
+.role::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55}
+.r1{right:-22px;top:20%;transform:rotate(7deg)}
+.r2{left:-30px;bottom:14%;transform:rotate(-6deg)}
+.r1:hover{transform:rotate(0) translateY(-2px)}
+.r2:hover{transform:rotate(0) translateY(-2px)}
+.r1{background:#ff9a4d;color:#2a1300;right:-22px;top:20%}
+.r2{background:#ffb8d9;color:#3a0d24}
+@media (max-width:720px){.role{font-size:12px;padding:4px 10px}.r1{right:-10px}.r2{left:-12px}}
+.hero h1 .serif{font-size:1.12em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .03em .14em;margin:-.04em 0 -.14em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+.hero.go .w>span{transform:none}
+.hero .w:nth-child(2)>span{transition-delay:.1s}.hero .w:nth-child(3)>span{transition-delay:.2s}
+.hero .lead{font-size:22px;line-height:1.5;max-width:560px;margin-bottom:32px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#4fd18b;box-shadow:0 0 0 4px rgba(79,209,139,.15);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(79,209,139,0)}}
+.me{position:relative;justify-self:end;width:100%;max-width:380px}
+.me figure{margin:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);transform:rotate(3deg);transition:transform .6s cubic-bezier(.2,.7,.1,1);box-shadow:0 30px 60px -28px rgba(13,27,42,.5)}
+.me:hover figure{transform:rotate(0) scale(1.02)}
+.me figure img{display:block;width:100%;height:auto;aspect-ratio:1}
+.seal-btn{position:absolute;left:-46px;top:-46px;width:128px;z-index:3;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;transform:rotate(-12deg);transition:transform .6s cubic-bezier(.3,1.6,.4,1)}
+.seal-btn:hover{transform:rotate(0) scale(1.1)}
+.seal-btn:active{transform:rotate(0) scale(.96)}
+.seal{display:block;width:100%;height:auto;animation:sealpulse 2.8s ease-in-out infinite}
+@keyframes sealpulse{50%{filter:drop-shadow(0 0 16px rgba(255,212,71,.85))}}
+.spk{position:absolute;width:var(--s,16px);height:var(--s,16px);background:var(--c,#ffd447);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);pointer-events:none;filter:drop-shadow(0 0 1px rgba(80,50,0,.6)) drop-shadow(0 0 6px rgba(255,212,71,.8));animation:twinkle 2.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.spk.a{left:-12px;top:0;--s:24px}.spk.b{right:-14px;top:-12px;--s:18px;--c:#f5a800;--d:.5s}.spk.c{right:-20px;bottom:14px;--s:26px;--d:1s}.spk.d{left:0;bottom:-14px;--s:16px;--c:#f5a800;--d:1.5s}.spk.e{left:44%;top:-24px;--s:14px;--d:.8s}
+@keyframes twinkle{0%,100%{transform:scale(0) rotate(0);opacity:0}40%{transform:scale(1) rotate(45deg);opacity:1}70%{transform:scale(.6) rotate(90deg);opacity:.6}}
+.me .tag{position:absolute;left:-118px;bottom:42px;display:flex;align-items:flex-end;gap:4px;color:var(--text);pointer-events:none}
+.me .tag span{font:italic 600 22px/1 var(--serif);transform:rotate(-6deg);white-space:nowrap}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 aria-label="Hi, i'm Srishti"><span class="w" aria-hidden="true"><span>Hi,</span></span> <span class="w" aria-hidden="true"><span>i’m</span></span> <span class="w" aria-hidden="true"><span class="serif">Srishti</span></span></h1>
+    </div>
+    <div class="me">
+      <button class="seal-btn" type="button" data-cert aria-label="View my NextLeap Top Fellow certificate"><img class="seal" src="assets/top-fellow.webp" alt="" width="200" height="200"><i class="spk a"></i><i class="spk b"></i><i class="spk c"></i><i class="spk d"></i><i class="spk e"></i></button>
+      <figure><img src="assets/srishti.webp" alt="Portrait of Srishti smiling, wearing glasses and a pink scarf" width="640" height="640"></figure>
+      <div class="roles" aria-label="Product Designer, UI/UX Designer"><span class="role r1">Product Designer</span><span class="role r2">UI/UX Designer</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head p{margin:0;max-width:380px}
+.feat{--accent:var(--coral);--on-accent:#1a0f16;display:grid;grid-template-columns:1fr 1fr;border-radius:28px;background:var(--surface);border:1px solid var(--line);overflow:hidden;text-decoration:none;color:inherit;transition:border-color .35s,transform .5s cubic-bezier(.2,.7,.1,1)}
+.feat:hover{border-color:rgba(255,255,255,.9);transform:translateY(-4px)}
+.feat-txt{padding:48px;display:flex;flex-direction:column;gap:22px}
+.feat-txt .tags{display:flex;flex-wrap:wrap;gap:8px}
+.feat-txt .tags .chip{font-size:13px;padding:4px 11px;white-space:nowrap;color:var(--text)}
+.feat-txt .kind{font:600 15px var(--body);color:var(--accent)}
+.feat-txt h3{font-size:44px}
+.feat-txt p{margin:0;font-size:18px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.mini div{padding:16px 18px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);font-size:14px;line-height:1.4;color:var(--muted)}
+.mini b{display:block;font:700 30px/1.1 var(--head);letter-spacing:-.02em;color:var(--accent);margin-bottom:4px}
+.mini div:last-child b{color:var(--blue)}
+.go-link{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font:600 17px var(--body)}
+.go-link i{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-style:normal;transition:transform .35s}
+.feat:hover .go-link i{transform:translateX(6px) rotate(-45deg)}
+.feat-img{background:linear-gradient(135deg,#5b6bff 0%,#e8509b 55%,#ff7a5c 100%);padding:40px;display:flex;align-items:center;justify-content:center}
+.feat-img img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.35);box-shadow:0 20px 40px -18px rgba(20,10,40,.55);transform-origin:center;transition:transform .7s cubic-bezier(.2,.7,.1,1)}
+.feat:hover .feat-img img{transform:scale(1.03)}
+.next{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:32px 40px;border-radius:24px;border:1px dashed var(--line)}
+.next h3{font-size:26px;line-height:1.25}
+.next p{margin:6px 0 0;font-size:16px}
+</style>
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="fade">Selected work</h2></div>
+
+    <a class="feat fade" href="case-study/diagnosis-mode.html">
+      <div class="feat-txt">
+        <span class="kind">2026</span>
+        <h3>Learning While Building with AI</h3>
+        <p class="muted">Diagnosis Mode turns “something feels off” into a moment to understand design, instead of blindly re-prompting.</p>
+        <div class="tags"><span class="chip">Product Design</span><span class="chip">UI/UX Design</span><span class="chip">UX Research</span></div>
+        <span class="go-link"><i aria-hidden="true">→</i>Read the case study</span>
+      </div>
+      <div class="feat-img"><img src="assets/hero-diagnosis.gif" alt="Screen recording of Diagnosis Mode inside the Lovable editor"></div>
+    </a>
+
+    <div class="next fade">
+      <div><h3>Designing for Trust &amp; Verification in Claude</h3><p class="muted">Helping people decide how much to trust an AI answer, and check claims without leaving the chat.</p></div>
+      <span class="chip">Case study coming soon</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,820px);gap:72px;align-items:start}
+.about .big{font:500 34px/1.35 var(--head);letter-spacing:-.015em;max-width:none;margin:0 0 28px}
+.badge{position:relative;padding:36px;border-radius:24px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.badge::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,212,71,.55),transparent 70%)}
+.medal{position:relative;z-index:1;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font:700 26px var(--head);margin-bottom:22px;box-shadow:0 0 0 8px rgba(255,255,255,.5)}
+.badge{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .4s cubic-bezier(.2,.7,.1,1),border-color .3s}
+button.badge:hover{transform:translateY(-4px);border-color:var(--accent)}
+.badge .see{position:relative;z-index:1;display:inline-flex;gap:8px;margin-top:18px;font:600 15px var(--body)}
+.badge .see i{font-style:normal;transition:transform .3s}.badge:hover .see i{transform:translateX(4px)}
+.badge h3{font-size:30px;margin-bottom:8px}
+.badge p{margin:0;font-size:16px}
+.xp{margin-top:72px;border-top:1px solid var(--line)}
+.xp-row{display:grid;grid-template-columns:1.3fr 1fr auto;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .3s}
+.xp-row:hover{padding-left:12px}
+.xp-row b{font:700 24px/1.25 var(--head);letter-spacing:-.01em}
+.xp-row span{color:var(--muted)}
+.xp-row time{font:500 16px var(--body);color:var(--muted);white-space:nowrap}
+.xp-row.now time{color:var(--text);font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.xp-row.now time::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(13,27,42,.12)}
+.tools{margin:48px 0 8px}
+.tools-l{font:600 15px var(--body);color:var(--muted);margin:0 0 16px}
+.tools ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:20px}
+.tools li{display:flex;flex-direction:column;align-items:center;gap:10px;font:500 14px var(--body);color:var(--text)}
+.ti{display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);box-shadow:0 10px 24px -14px rgba(13,27,42,.4);transition:transform .35s cubic-bezier(.3,1.6,.4,1)}
+.tools li:hover .ti{transform:translateY(-4px) rotate(-4deg)}
+.ti img{width:40px;height:40px;object-fit:contain;display:block}
+@media (max-width:720px){.tools ul{gap:14px}.ti{width:60px;height:60px;border-radius:16px}.ti img{width:32px;height:32px}}
+.xp-foot{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+</style>
+<section id="about">
+  <div class="wrap">
+    <h2 class="fade" style="margin-bottom:56px">About me</h2>
+    <div class="about">
+      <div>
+        <p class="big">I started out turning Figma screens into code, then moved to designing them. Now I design features that <span class="serif">slot into</span> existing products and design systems, and still care how they’re built.</p>
+        <p class="muted">Almost two years in UI/UX, with a frontend background in HTML, CSS and React. Before design, I studied science: an M.Sc. in Bioinformatics and one in Biotechnology.</p>
+      </div>
+    </div>
+
+    <div class="tools fade"><p class="tools-l">Tools I use</p><ul><li><span class="ti"><img src="assets/tools/figma.png" alt="" width="40" height="40"></span>Figma</li><li><span class="ti"><img src="assets/tools/framer.png" alt="" width="40" height="40"></span>Framer</li><li><span class="ti"><img src="assets/tools/balsamiq.png" alt="" width="40" height="40"></span>Balsamiq</li><li><span class="ti"><img src="assets/tools/claude.png" alt="" width="40" height="40"></span>Claude</li><li><span class="ti"><img src="assets/tools/chatgpt.png" alt="" width="40" height="40"></span>ChatGPT</li><li><span class="ti"><img src="assets/tools/v0.png" alt="" width="40" height="40"></span>v0</li></ul></div>
+    <div class="xp-foot">
+          <a class="btn" href="assets/Srishti-Chaudhary-Resume.pdf" target="_blank" rel="noopener" data-resume>Download resume ↓</a>
+      <a class="btn ghost" href="#connect">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+.faq h2{position:sticky;top:120px}
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;font:700 24px/1.3 var(--head);letter-spacing:-.01em;transition:color .2s}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:hover{opacity:.7}
+.pm{flex:none;position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);transition:background .3s,border-color .3s,transform .4s}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:currentColor;border-radius:2px}
+.pm::after{transform:rotate(90deg)}
+.qa details[open] .pm{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ans{padding:0 64px 30px 0;color:var(--muted)}
+.ans p{margin:0 0 10px}
+.ans b{color:var(--text);font-weight:600}
+</style>
+<!-- FAQ hidden for now: remove the hidden attribute (and restore the nav link) to bring it back -->
+<section id="faq" hidden>
+  <div class="wrap faq">
+    <h2 class="fade">Things recruiters <span class="serif">usually</span> ask</h2>
+    <div class="qa">
+      <details open><summary>Can she design within an existing design system?<i class="pm" aria-hidden="true"></i></summary>
+        <div class="ans"><p>Yes, that’s most of her work. At Olibr she designed with MUI and reusable design-system components. At Gurukul Code she built the Figma design system from existing specs: variables, components, variants and interaction states.</p></div></details>
+      <details><summary>Can she code?<i class="pm" aria-hidden="true"></i></summary>
+        <div class="ans"><p>Yes. She started as an HTML/CSS developer in a React app, and works with <b>HTML, CSS, JavaScript, Sass, Tailwind and MUI</b>. She also lifted a homepage’s PageSpeed score by 25–40 points, getting it to pass Core Web Vitals.</p></div></details>
+      <details><summary>What tools does she use?<i class="pm" aria-hidden="true"></i></summary>
+        <div class="ans"><p><b>Figma, Framer and Balsamiq</b> for design. <b>Claude, ChatGPT, Lovable, v0 and Bolt</b> for research, ideation and quick prototypes.</p></div></details>
+      <details><summary>How much experience does she have?<i class="pm" aria-hidden="true"></i></summary>
+        <div class="ans"><p>Almost two years designing (80+ screens and 5 end-to-end flows for a recruitment platform), after ten months as a frontend developer. She’s currently a product design intern at Gurukul Code.</p></div></details>
+      <details><summary>Does she do user research?<i class="pm" aria-hidden="true"></i></summary>
+        <div class="ans"><p>Yes: user research, usability testing and UX audits. For Diagnosis Mode she tested mid-fidelity wireframes with users and iterated on the results before moving to high fidelity.</p></div></details>
+      <details><summary>What is she looking for?<i class="pm" aria-hidden="true"></i></summary>
+        <div class="ans"><p>A full-time product designer role on a team that cares about both the thinking and the craft.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.connect{text-align:center}
+.connect h2{font-size:104px;line-height:1;letter-spacing:-.04em;margin:0 auto 28px;max-width:none}
+.connect .lead{margin:0 auto 44px;font-size:22px;max-width:520px}
+.mail{display:inline-flex;align-items:center;gap:6px;padding:8px 8px 8px 28px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font:600 20px var(--body)}
+.mail a{text-decoration:none}
+.mail button{margin-left:14px;padding:12px 20px;border-radius:99px;border:0;background:var(--accent);color:var(--on-accent);font:700 15px var(--body);cursor:pointer;min-width:96px}
+.socials{display:flex;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.socials a{padding:12px 22px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--muted);font:500 16px var(--body);transition:color .2s,border-color .2s}
+.socials a:hover{color:var(--text);border-color:var(--accent)}
+footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section id="connect" class="connect">
+  <div class="wrap">
+    <h2 class="fade">Let’s <span class="serif">talk.</span></h2>
+    <p class="lead muted">Hiring, a project, or just want to swap notes on AI and design? My inbox is open.</p>
+    <div class="mail"><a href="mailto:srishticho.jobs@gmail.com">srishticho.jobs@gmail.com</a><button type="button" id="copy">Copy</button></div>
+    <div class="socials">
+      <!-- TODO: add real profile URLs -->
+      <a href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="#" target="_blank" rel="noopener">Behance ↗</a>
+      <a href="assets/Srishti-Chaudhary-Resume.pdf" target="_blank" rel="noopener" data-resume>Resume ↓</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.cert{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(8,14,26,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.cert.open{opacity:1;visibility:visible;transition:opacity .35s}
+.cert figure{position:relative;margin:0;transform:scale(.7) rotate(-6deg);opacity:0;transition:transform .7s cubic-bezier(.3,1.5,.4,1),opacity .4s}
+.cert.open figure{transform:none;opacity:1}
+.cert img{display:block;max-height:84vh;max-width:min(560px,86vw);width:auto;height:auto;border-radius:20px;box-shadow:0 40px 100px -20px rgba(0,0,0,.7)}
+.cert .x{position:absolute;top:-16px;right:-16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);font:700 20px/1 var(--body);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.boom{position:fixed;inset:0;z-index:101;pointer-events:none;overflow:hidden}
+.boom i{position:absolute;left:50%;top:50%;border-radius:2px;animation:boom 2.2s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes boom{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}30%{transform:translate(calc(-50% + var(--x)*.8),calc(-50% + var(--py))) rotate(calc(var(--r)*.4));opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:0}}
+</style>
+<div class="cert" id="cert" role="dialog" aria-modal="true" aria-label="NextLeap Top Fellow certificate" aria-hidden="true">
+  <figure><img src="assets/top-fellow-cert.webp" alt="Certificate: Srishti Chaudhary is a Top Fellow, NextLeap Product Designer Fellowship" width="1000" height="1265"><button class="x" type="button" aria-label="Close">✕</button></figure>
+</div>
+
+<footer><div class="wrap"><span>© 2026 Srishti Chaudhary · Background designed by <a href="https://www.magnific.com" target="_blank" rel="noopener">Magnific</a></span><span>Designed and built by me, one rem at a time.</span></div></footer>
+
+<style>
+@media (max-width:1000px){
+  .hero h1{font-size:100px}
+  .feat{grid-template-columns:1fr}
+  .feat-img{padding:32px}
+  .me .tag{display:none}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .rails{display:none}
+  section{padding:80px 0}
+  h2{font-size:40px}
+  .dock{bottom:14px;max-width:calc(100vw - 20px)}
+  .dock a{padding:9px 11px;font-size:14px}
+  .hero{padding:0 0 72px}
+  .hero .wrap{min-height:0;padding-top:88px}
+  .hero .wrap{grid-template-columns:1fr;gap:44px}
+  .hero h1{font-size:68px}
+  .hero .lead{font-size:18px}
+  .me{justify-self:start;max-width:280px;margin-left:20px}
+  .seal-btn{width:96px;left:-20px;top:-30px}
+  .feat-txt{padding:28px}
+  .feat-txt h3{font-size:30px}
+  .mini b{font-size:24px}
+  .next{padding:24px}
+  .about,.faq{grid-template-columns:1fr;gap:40px}
+  .about .big{font-size:24px}
+  .faq h2{position:static}
+  .qa summary{font-size:19px;padding:22px 0}
+  .ans{padding-right:0}
+  .xp-row{grid-template-columns:1fr auto;row-gap:2px}
+  .xp-row b{font-size:19px;grid-column:1/-1}
+  .connect h2{font-size:60px}
+  .mail{flex-direction:column;padding:16px;border-radius:20px;gap:12px;font-size:17px}
+  .mail button{margin:0}
+}
+</style>
+
+<script>
+{
+  const hero=document.querySelector('.hero');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('go')));
+
+  const dock=document.getElementById('dock');
+  const dl=[...dock.querySelectorAll('a[href^="#"]:not([data-resume])')];
+  const onScroll=()=>{
+    const atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-80;
+    dock.classList.toggle('away',atEnd);
+    let cur=null;dl.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t){const r=t.getBoundingClientRect();if(r.top<=innerHeight*.5&&r.bottom>innerHeight*.5)cur=a;}});
+    dl.forEach(a=>a.classList.toggle('on',a===cur));
+  };
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+  const fadeIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');fadeIO.unobserve(e.target);}}),{threshold:.2});
+  document.querySelectorAll('.fade').forEach(el=>fadeIO.observe(el));
+
+  // only one FAQ open at a time
+  const ds=[...document.querySelectorAll('.qa details')];
+  ds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ds.forEach(o=>{if(o!==d)o.open=false;});}));
+
+  // background pans from the top of the illustration (sky) to the bottom (hills) as you scroll
+  const art=document.querySelector('.bgart');
+  const phone=matchMedia('(max-width:720px)');
+  const pan=()=>{if(phone.matches){art.style.backgroundPosition='';return;}const max=document.documentElement.scrollHeight-innerHeight;art.style.backgroundPosition='center '+(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0).toFixed(2)+'%';};
+  addEventListener('scroll',()=>requestAnimationFrame(pan),{passive:true});addEventListener('resize',pan);pan();
+
+  // Top Fellow certificate modal + confetti
+  const cert=document.getElementById('cert'),certX=cert.querySelector('.x');
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastFocus=null;
+  const burst=()=>{
+    if(calm)return;
+    const box=document.createElement('div');box.className='boom';
+    const cols=['#ffd447','#ffffff','#ff7a5c','#7a8cff','#e8509b','#4fd18b'];
+    for(let i=0;i<120;i++){
+      const e=document.createElement('i'),w=6+Math.random()*8,a=Math.random()*Math.PI*2,d=160+Math.random()*Math.min(innerWidth,900)*.55;
+      e.style.width=w+'px';e.style.height=(w*(.4+Math.random()*.6))+'px';e.style.background=cols[i%cols.length];
+      e.style.setProperty('--x',(Math.cos(a)*d).toFixed(0)+'px');
+      e.style.setProperty('--py',(Math.sin(a)*d*.7-120).toFixed(0)+'px');
+      e.style.setProperty('--y',(Math.sin(a)*d*.5+innerHeight*.55).toFixed(0)+'px');
+      e.style.setProperty('--r',((Math.random()<.5?-1:1)*(300+Math.random()*540)).toFixed(0)+'deg');
+      e.style.animationDelay=(Math.random()*.15).toFixed(2)+'s';
+      box.appendChild(e);
+    }
+    document.body.appendChild(box);setTimeout(()=>box.remove(),2600);
+  };
+  const openCert=()=>{lastFocus=document.activeElement;cert.classList.add('open');cert.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>certX.focus({preventScroll:true}),50);setTimeout(burst,180);};
+  const closeCert=()=>{cert.classList.remove('open');cert.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus)lastFocus.focus({preventScroll:true});};
+  document.querySelectorAll('[data-cert]').forEach(b=>b.addEventListener('click',openCert));
+  certX.addEventListener('click',closeCert);
+  cert.addEventListener('click',e=>{if(e.target===cert)closeCert();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&cert.classList.contains('open'))closeCert();if(e.key==='Tab'&&cert.classList.contains('open')){e.preventDefault();certX.focus();}});
+
+  const copy=document.getElementById('copy');
+  copy.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('srishticho.jobs@gmail.com');copy.textContent='Copied!';}
+    catch(e){copy.textContent='Select it ↑';}
+    setTimeout(()=>{copy.textContent='Copy';},1800);
+  });
+}
+</script>
+</body>
+</html>
